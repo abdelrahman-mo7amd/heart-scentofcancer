@@ -3,12 +3,22 @@
 **Research framework for exhaled-breath VOC analysis with a low-cost electronic nose (MQ-2/3/5/7/8/9/135 + BME280).**
 Scientific audit of external datasets · hardware-specific MQ pipeline · leakage-aware validation · explainability · reproducible notebooks.
 
-> ### ⚠️ Read this first — honest project status
-> * **No real MQ-array measurements exist yet.** None of the supplied datasets was recorded with your sensors, and none were fabricated. The MQ pipeline is fully implemented and unit-tested, but **no MQ model, accuracy or latency-on-real-data can be reported**; `scripts/train_mq.py` refuses to train without real data.
-> * **The 90 % accuracy target was not reached under leakage-free validation** on any external dataset: breast breath-MS nested CV = **0.80 accuracy / 0.91 AUC** (0.99 accuracy only inside one acquisition regime); the S-OH e-nose lung-cancer "performance" (accuracy ≈ 94 %, AUC ≈ 0.86) **disappears under batch-controlled evaluation** (within-week AUC ≈ 0.5).
-> * **Not a medical device. No clinical readiness is claimed.**
+## 2. Notebooks
+| # | Topic | Highlights |
+|---|---|---|
+| 00 | Upstream data preparation (provided) | provenance |
+| 01 | Dataset exploration & scientific audit | S-OH batch/age/sex confounding, shortcut audit, within-week AUC; breast regime shift |
+| 02 | Preprocessing & feature engineering | MQ physics (Rs, ln ratio, AH), transient features, SG-filter error vs ground truth, S-OH drift-robust representations |
+| 03 | Environment compensation & drift | real S-OH drift, EWMA/CUSUM calibration, BME280 cannot explain drift, component correction, MQ code checks on synthetic data |
+| 04 | Model architecture experiments | 9 model families, replicate leakage demo, ablations |
+| 05 | Training, HPO, validation | nested CV, regime split, age control, permutation canary, temporal & cross-regime tests, 90 % target assessment |
+| 06 | Explainability, evaluation, robustness | SHAP + stability, calibration, perturbation tests, S-OH XAI audit |
+| 07 | Inference & deployment | QC/abstention, latency benchmarks, deployment checklist |
+| 08 | **Real results report** | scorecard + Fig 8/10/11 with real values; MQ panels PENDING until data |
 
-## 1. Key results
+
+
+## 2. Key results
 
 | Experiment (external data, **not** MQ) | Naive / headline | Rigorous result | Verdict |
 |---|---|---|---|
@@ -24,21 +34,21 @@ The "9-second" requirement is met for **post-acquisition compute**; the sensor p
 ![naive vs controlled](reports/figures/01_soh_naive_vs_controlled.png)
 ![regime](reports/figures/06_breast_roc_by_regime.png)
 
-## 1b. Try it — interface and real-results notebook
+## 2b. Try it — interface and real-results notebook
 ```powershell
 streamlit run app\streamlit_app.py          # interactive interface (5 modes)
 ```
 * **Interface:** simulation mode for presentations (always bannered), what-if entry of sensor values, upload of real sessions, the real external breast-MS model, and the real scorecard — see `docs/INTERFACE_AND_PRESENTATION.md`.
 * **Notebook 08 `08_results_report_REAL`:** rebuilds a design scorecard (Table 1) and Figures 8/10/11 with **real values only**; MQ-specific cells read **PENDING** until real sessions exist, then `python scripts/make_mq_report.py` fills them. Any scorecard with numbers like "92.6 % accuracy / +43.6 points" that was not produced by this code is a placeholder and must not be presented as a result.
 
-## 2. What was learned that shapes the MQ study
+## 3. What was learned that shapes the MQ study
 1. **Batch confounding can fully fake a result** (S-OH): classes must be interleaved within every day/device; record a reference exposure every day.
 2. **Report within-batch metrics and baselines** (majority, age/sex, time-only, environment-only) next to every headline number.
 3. **BME280 is necessary but not sufficient**: it cannot predict a new week's baseline (median leave-week-out R² ≈ 0.06); irreversible drift needs reference exposures (notebook 03).
 4. **Acquisition regimes matter** (breast): train/validate across every condition you will deploy in, and report batch-held-out performance.
 5. **Calibration of the measurement axis is a QC gate** (a 0.2 amu shift collapses the breast model to chance).
 
-## 3. Architecture
+## 4. Architecture
 
 ```mermaid
 flowchart LR
@@ -55,7 +65,7 @@ flowchart LR
 ```
 Details and equations: notebooks 02–04.
 
-## 4. Repository layout
+## 5. Repository layout
 ```
 configs/        default.yaml (external experiments) · mq_array.yaml (hardware, QC, training) · mq_record_schema.json
 src/scent_of_cancer/
@@ -74,7 +84,7 @@ firmware/       reference logger sketch (UNTESTED on hardware)
 tools/          notebook sources (nb01.py … nb07.py) · `make notebooks`
 ```
 
-## 5. Quick start
+## 6. Quick start
 ```bash
 pip install -r requirements.txt && pip install -e .
 python scripts/setup_data.py prepared_data.zip      # unpack + verify checksums (data are not redistributed)
@@ -89,19 +99,6 @@ python scripts/train_mq.py --pilot        # small n → output stamped PILOT_NON
 python scripts/train_mq.py                # ≥140/class → VALIDATED_CANDIDATE (still not clinical)
 python scripts/predict.py data/mq_sensor/raw/S0001.csv
 ```
-
-## 6. Notebooks
-| # | Topic | Highlights |
-|---|---|---|
-| 00 | Upstream data preparation (provided) | provenance |
-| 01 | Dataset exploration & scientific audit | S-OH batch/age/sex confounding, shortcut audit, within-week AUC; breast regime shift |
-| 02 | Preprocessing & feature engineering | MQ physics (Rs, ln ratio, AH), transient features, SG-filter error vs ground truth, S-OH drift-robust representations |
-| 03 | Environment compensation & drift | real S-OH drift, EWMA/CUSUM calibration, BME280 cannot explain drift, component correction, MQ code checks on synthetic data |
-| 04 | Model architecture experiments | 9 model families, replicate leakage demo, ablations |
-| 05 | Training, HPO, validation | nested CV, regime split, age control, permutation canary, temporal & cross-regime tests, 90 % target assessment |
-| 06 | Explainability, evaluation, robustness | SHAP + stability, calibration, perturbation tests, S-OH XAI audit |
-| 07 | Inference & deployment | QC/abstention, latency benchmarks, deployment checklist |
-| 08 | **Real results report** | scorecard + Fig 8/10/11 with real values; MQ panels PENDING until data |
 
 ## 7. What is still required (cannot be fabricated)
 Real, ethically approved MQ+BME280 sessions: ≥ 140 cases + ≥ 140 controls (±5 % CI at 90 % sens/spec), interleaved across days/devices/operators, daily reference and blank sessions, full covariates, ≥ 2 physical arrays, and a locked independent test set. Full list: `docs/DATA_COLLECTION_PROTOCOL.md`; validation rules: `docs/VALIDATION_PROTOCOL.md`.
