@@ -1,0 +1,123 @@
+{
+  "name": "breast_ms_benign_vs_malignant",
+  "scope": "EXTERNAL mass-spectrometry dataset; NOT for MQ sensors; research only",
+  "task": "benign vs malignant breast lesion from exhaled-breath mass spectra (patient-level)",
+  "selected": {
+    "family": "extra_trees",
+    "params": {
+      "n_estimators": 300,
+      "min_samples_leaf": 3,
+      "max_features": 0.1
+    },
+    "threshold": 0.43446239291925787,
+    "inner_cv_auc": 0.9261568813131312
+  },
+  "n_patients": 238,
+  "n_malignant": 77,
+  "training_data_sha256": {
+    "breast_breath_patient_median.csv": "50a15e70d5dabb72a7d277ad99516876d375d87d0e0bdc0b14177029d5ea1af0",
+    "breast_clinical_metadata.csv": "6be59ae68b002bd3d91ce5658397c9baf84e6c77c8c985c749961f6abf556330"
+  },
+  "generalisation_estimates": {
+    "nested_cv": {
+      "nested_mean": {
+        "roc_auc": 0.9089026915113871,
+        "pr_auc": 0.8598258011242889,
+        "accuracy": 0.796918767507003,
+        "balanced_accuracy": 0.7934312064746848,
+        "sensitivity": 0.7835497835497836,
+        "specificity": 0.8033126293995859,
+        "ppv": 0.6567460317460317,
+        "npv": 0.8862874214986891,
+        "f1": 0.7138668485740615,
+        "mcc": 0.5644798276898829,
+        "brier": 0.11226563926539819,
+        "ece": 0.07687344996005915
+      },
+      "nested_sd": {
+        "roc_auc": 0.010591469697307052,
+        "pr_auc": 0.01553629972510247,
+        "accuracy": 0.009703365868733237,
+        "balanced_accuracy": 0.011424047359678884,
+        "sensitivity": 0.03967598004290772,
+        "specificity": 0.025859204962312213,
+        "ppv": 0.021581656664491196,
+        "npv": 0.01566503062023312,
+        "f1": 0.01260209574499076,
+        "mcc": 0.01862909065144322,
+        "brier": 0.004956316437871912,
+        "ece": 0.009649422488875195
+      },
+      "auc_pooled_ci95": [
+        0.9151407598612568,
+        0.8780468261413383,
+        0.9481826208133702
+      ]
+    },
+    "temporal_holdout": {
+      "train_dates": [
+        "2022-03-14",
+        "2022-08-31"
+      ],
+      "test_dates": [
+        "2022-08-31",
+        "2022-11-21"
+      ],
+      "n_train": 167,
+      "n_test": 71,
+      "n_test_pos": 28,
+      "model": {
+        "family": "extra_trees",
+        "params": {
+          "n_estimators": 300,
+          "min_samples_leaf": 1,
+          "max_features": 0.1
+        },
+        "threshold": 0.27326666666666666,
+        "inner_cv_auc": 0.8322021116138764
+      },
+      "metrics": {
+        "n": 71,
+        "n_pos": 28,
+        "prevalence": 0.39436619718309857,
+        "majority_baseline_accuracy": 0.6056338028169015,
+        "threshold": 0.27326666666666666,
+        "accuracy": 0.9859154929577465,
+        "balanced_accuracy": 0.9821428571428572,
+        "sensitivity": 0.9642857142857143,
+        "specificity": 1.0,
+        "ppv": 1.0,
+        "npv": 0.9772727272727273,
+        "f1": 0.9818181818181818,
+        "mcc": 0.9707575031232722,
+        "tp": 27,
+        "fp": 0,
+        "tn": 43,
+        "fn": 1,
+        "roc_auc": 0.9983388704318937,
+        "pr_auc": 0.9976190476190475,
+        "brier": 0.09693286384976527,
+        "ece": 0.23525821596244134
+      },
+      "auc_ci95": [
+        0.9983388704318937,
+        0.9926590348732736,
+        1.0
+      ],
+      "acc_ci95": [
+        0.9859154929577465,
+        0.9577464788732394,
+        1.0
+      ]
+    }
+  },
+  "environment": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.44-fc-v1607-x86_64-with-glibc2.39",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  },
+  "seed": 42
+}

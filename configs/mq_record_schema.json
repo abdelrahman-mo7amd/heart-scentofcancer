@@ -1,0 +1,40 @@
+{
+  "project_sensor_inputs": [
+    "MQ-2",
+    "MQ-3",
+    "MQ-5",
+    "MQ-7",
+    "MQ-8",
+    "MQ-9",
+    "MQ-135"
+  ],
+  "environmental_inputs": [
+    "BME280_temperature_C",
+    "BME280_relative_humidity_pct",
+    "BME280_pressure_Pa_optional"
+  ],
+  "required_record_fields": [
+    "participant_code_pseudonymous",
+    "session_id",
+    "timestamp_utc",
+    "elapsed_seconds",
+    "phase",
+    "sensor_warmup_minutes",
+    "ambient_temperature_C",
+    "ambient_relative_humidity_pct",
+    "ambient_pressure_Pa_optional",
+    "device_id",
+    "sensor_array_id",
+    "calibration_id",
+    "raw_MQ2",
+    "raw_MQ3",
+    "raw_MQ5",
+    "raw_MQ7",
+    "raw_MQ8",
+    "raw_MQ9",
+    "raw_MQ135"
+  ],
+  "phase_recommendation": "Record baseline/clean-air, sample exposure, and recovery phases with timestamps. Keep raw ADC/resistance readings; document load resistance, supply voltage, heater voltage, sampling interval, and calibration gas/protocol.",
+  "important_warning": "Do not treat BME280 temperature/humidity as a complete sensor-drift measurement. They are environmental covariates. Drift assessment also needs time, calibration/reference measurements, device identity, and repeated reference exposures.",
+  "compatibility_warning": "S-OH R1-R17 are not the same sensors as this project MQ sensor array. Do not rename R1-R17 as MQ-2/MQ-3/etc. External datasets from GC-MS/TOF-MS are separate modalities."
+}

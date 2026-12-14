@@ -1,0 +1,59 @@
+# Hardware-specific configuration for the project's MQ array + BME280.
+# EDIT THESE VALUES TO MATCH YOUR BUILT DEVICE (measure RL and the ADC reference!).
+hardware:
+  raw_units: adc_counts        # adc_counts | voltage | resistance_ohm
+  adc_bits: 16                 # e.g. ADS1115 = 16 bit (15 bit usable single-ended)
+  vref: 4.096                  # ADC full-scale voltage for the chosen PGA setting
+  vcc: 5.0                     # sensor-divider supply voltage (measure it)
+  sampling_hz: 1.0
+  heater_mode: constant        # MQ-7/MQ-9 heater cycling is NOT implemented (see docs/HARDWARE.md)
+  saturation_margin: 0.01
+  rl_ohm:                      # load resistors in ohm -- measure the actual trimmer value on each module
+    MQ2: 10000.0
+    MQ3: 10000.0
+    MQ5: 10000.0
+    MQ7: 10000.0
+    MQ8: 10000.0
+    MQ9: 10000.0
+    MQ135: 10000.0
+  sensors: [MQ2, MQ3, MQ5, MQ7, MQ8, MQ9, MQ135]
+
+features:
+  baseline_tail_s: 20.0
+  slope_window_s: 10.0
+  smooth_window: 5
+  smooth_poly: 2
+  tail_s: 10.0
+  fixed_times_s: [10.0, 20.0, 40.0]
+
+qc:
+  min_warmup_minutes: 10.0     # MQ sensors need long preheat (datasheets: >= 24 h for first use); raise for real use
+  min_baseline_s: 60.0
+  min_exposure_s: 30.0
+  min_recovery_s: 30.0
+  max_gap_s: 5.0
+  max_saturation_fraction: 0.02
+  max_baseline_slope_per_s: 0.0005
+  min_snr: 3.0
+  min_sensors_snr: 3
+  temp_range_c: [10.0, 40.0]
+  rh_range_pct: [5.0, 99.0]
+
+protocol:                      # default session timeline used by scripts/collect_data.py (seconds)
+  timeline: [[baseline, 90], [exposure, 90], [recovery, 120]]
+
+inference:
+  abstain_band: [0.35, 0.65]
+  latency_budget_s: 9.0        # compute-latency budget AFTER acquisition (see docs)
+
+training:
+  seed: 42
+  families: [logreg, extra_trees, hgb]
+  outer_splits: 5
+  outer_repeats: 3
+  inner_splits: 3
+  n_trials: 15
+  drift_correction: reference  # reference | component | none
+  use_environment_compensation: true
+  min_participants_per_class_pilot: 10
+  min_participants_per_class_inferential: 140   # +-5 % Wilson half-width at 90 % sens/spec (see docs/VALIDATION_PROTOCOL.md)

@@ -1,0 +1,22 @@
+project:
+  name: scent-of-cancer
+  seed: 42
+paths:
+  external_data: data/external
+  mq_data: data/mq_sensor
+  models: models
+  reports: reports
+external:
+  breast:
+    outer_splits: 5
+    outer_repeats: 3
+    inner_splits: 3
+    n_trials: 14
+    final_trials: 20
+    families: [logreg, svm_rbf, extra_trees]
+    temporal_holdout_fraction: 0.30
+    threshold_criterion: balanced_accuracy
+  soh:
+    task: c34_vs_rest
+    batch_variable: week
+    min_pos_train: 3

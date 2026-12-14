@@ -1,0 +1,17 @@
+# data (licences / privacy): keep out of git, document provenance instead
+data/external/*
+!data/external/CHECKSUMS.sha256
+!data/external/README.md
+data/mq_sensor/raw/*
+data/mq_sensor/*.csv
+!data/mq_sensor/templates/
+# generated
+models/mq/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+.venv/
+.DS_Store
+reports/metrics/latency_benchmark_local.json

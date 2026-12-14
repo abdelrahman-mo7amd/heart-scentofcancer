@@ -1,0 +1,4 @@
+session_id,session_type,site,operator
+S0001,subject,SITE_A,OP1
+S0002,blank,SITE_A,OP1
+S0003,reference,SITE_A,OP1

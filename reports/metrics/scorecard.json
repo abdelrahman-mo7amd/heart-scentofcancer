@@ -1,0 +1,58 @@
+[
+  {
+    "Criterion": "Accuracy",
+    "Target": "\u2265 85 %",
+    "Measured (MQ array)": "PENDING",
+    "Status": "PENDING (needs real MQ data)",
+    "External reference (NOT MQ)": "79.7 %",
+    "Note": "MQ: nested participant-grouped CV. External: breast-MS nested CV (pooled)."
+  },
+  {
+    "Criterion": "Sensitivity",
+    "Target": "> 80 %",
+    "Measured (MQ array)": "PENDING",
+    "Status": "PENDING (needs real MQ data)",
+    "External reference (NOT MQ)": "78.4 %",
+    "Note": ""
+  },
+  {
+    "Criterion": "Specificity",
+    "Target": "> 80 %",
+    "Measured (MQ array)": "PENDING",
+    "Status": "PENDING (needs real MQ data)",
+    "External reference (NOT MQ)": "80.3 %",
+    "Note": ""
+  },
+  {
+    "Criterion": "Fusion vs best single sensor (points)",
+    "Target": "higher",
+    "Measured (MQ array)": "PENDING",
+    "Status": "PENDING (needs real MQ data)",
+    "External reference (NOT MQ)": "\u2014",
+    "Note": "Fixed-model feature-set ablation (cv_scores)."
+  },
+  {
+    "Criterion": "Recovery time (s, to 50 % of peak)",
+    "Target": "< 60 s",
+    "Measured (MQ array)": "PENDING",
+    "Status": "PENDING (needs real MQ data)",
+    "External reference (NOT MQ)": "\u2014",
+    "Note": "Median rec_t50 over sensors/sessions."
+  },
+  {
+    "Criterion": "Materials cost ($)",
+    "Target": "< $40",
+    "Measured (MQ array)": "PENDING",
+    "Status": "PENDING (needs real MQ data)",
+    "External reference (NOT MQ)": "\u2014",
+    "Note": "Sum of configs/bill_of_materials.csv (fill unit prices)."
+  },
+  {
+    "Criterion": "Classification time (s)",
+    "Target": "\u2248 15 s",
+    "Measured (MQ array)": "compute 0.035 s (timing placeholder) | protocol 300 s",
+    "Status": "compute: MET \u00b7 whole test: NOT MET with the 300 s protocol",
+    "External reference (NOT MQ)": "\u2014",
+    "Note": "Compute time is measured; the physical measurement window is set by the protocol (configs/mq_array.yaml)."
+  }
+]

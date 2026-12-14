@@ -1,0 +1,236 @@
+{
+  "naive": [
+    {
+      "feature_set": "R: all 8 summaries (136)",
+      "n_features": 136,
+      "roc_auc": 0.8576014109347442,
+      "accuracy@0.5": 0.9440842787682334,
+      "balanced_accuracy@0.5": 0.8236860670194004
+    },
+    {
+      "feature_set": "R: clean-air baseline only",
+      "n_features": 17,
+      "roc_auc": 0.8435714285714286,
+      "accuracy@0.5": 0.9100486223662885,
+      "balanced_accuracy@0.5": 0.8234038800705468
+    },
+    {
+      "feature_set": "R: exposure mean",
+      "n_features": 17,
+      "roc_auc": 0.8714021164021164,
+      "accuracy@0.5": 0.9286871961102107,
+      "balanced_accuracy@0.5": 0.8198677248677249
+    },
+    {
+      "feature_set": "R: delta (Exp-Base)",
+      "n_features": 17,
+      "roc_auc": 0.7499294532627866,
+      "accuracy@0.5": 0.8119935170178282,
+      "balanced_accuracy@0.5": 0.6743121693121693
+    },
+    {
+      "feature_set": "R: fractional response",
+      "n_features": 17,
+      "roc_auc": 0.7469620811287477,
+      "accuracy@0.5": 0.8030794165316045,
+      "balanced_accuracy@0.5": 0.6876984126984127
+    },
+    {
+      "feature_set": "BME280 (T, RH, P) only",
+      "n_features": 12,
+      "roc_auc": 0.8698324514991183,
+      "accuracy@0.5": 0.9003241491085899,
+      "balanced_accuracy@0.5": 0.7861992945326279
+    },
+    {
+      "feature_set": "aux gas modules only",
+      "n_features": 24,
+      "roc_auc": 0.6708201058201058,
+      "accuracy@0.5": 0.7811993517017828,
+      "balanced_accuracy@0.5": 0.6256437389770723
+    },
+    {
+      "feature_set": "age + sex only",
+      "n_features": 2,
+      "roc_auc": 0.8046693121693123,
+      "accuracy@0.5": 0.686385737439222,
+      "balanced_accuracy@0.5": 0.7108289241622575
+    },
+    {
+      "feature_set": "recording time only",
+      "n_features": 1,
+      "roc_auc": 0.887826278659612,
+      "accuracy@0.5": 0.8987034035656402,
+      "balanced_accuracy@0.5": 0.8263492063492064
+    },
+    {
+      "feature_set": "week + site only",
+      "n_features": 2,
+      "roc_auc": 0.8984611992945327,
+      "accuracy@0.5": 0.9141004862236629,
+      "balanced_accuracy@0.5": 0.8484038800705467
+    }
+  ],
+  "controlled": [
+    {
+      "features": "R: all 8 summaries (136)",
+      "model": "LR",
+      "within_week_auc": 0.5712881022615536,
+      "ci_lo": 0.5015812220484085,
+      "ci_hi": 0.6621469152035386,
+      "null_mean": 0.49808915109800067,
+      "null_sd": 0.04703619884107998,
+      "perm_p": 0.06312292358803986
+    },
+    {
+      "features": "R: all 8 summaries (136)",
+      "model": "HGB",
+      "within_week_auc": 0.5585054080629301,
+      "ci_lo": 0.4682697870662388,
+      "ci_hi": 0.6454334012402325,
+      "null_mean": 0.4980108980662079,
+      "null_sd": 0.04404193148449172,
+      "perm_p": 0.08637873754152824
+    },
+    {
+      "features": "R: clean-air baseline only",
+      "model": "LR",
+      "within_week_auc": 0.5068829891838741,
+      "ci_lo": 0.42541404539385846,
+      "ci_hi": 0.5986467637008762,
+      "null_mean": 0.49601851851851847,
+      "null_sd": 0.0468777943211381,
+      "perm_p": 0.4318936877076412
+    },
+    {
+      "features": "R: clean-air baseline only",
+      "model": "HGB",
+      "within_week_auc": 0.5891101278269419,
+      "ci_lo": 0.5123298100948854,
+      "ci_hi": 0.6756297294613035,
+      "null_mean": 0.4965626024254343,
+      "null_sd": 0.042879103326784615,
+      "perm_p": 0.029900332225913623
+    },
+    {
+      "features": "R: exposure mean",
+      "model": "LR",
+      "within_week_auc": 0.5204031465093412,
+      "ci_lo": 0.4174585791343427,
+      "ci_hi": 0.6160757587805158,
+      "null_mean": 0.49742051786299574,
+      "null_sd": 0.04634594652320405,
+      "perm_p": 0.31893687707641194
+    },
+    {
+      "features": "R: exposure mean",
+      "model": "HGB",
+      "within_week_auc": 0.5750983284169124,
+      "ci_lo": 0.49752076715282767,
+      "ci_hi": 0.6818816650002374,
+      "null_mean": 0.5044821370042609,
+      "null_sd": 0.04370362653505054,
+      "perm_p": 0.07308970099667775
+    },
+    {
+      "features": "R: delta (Exp-Base)",
+      "model": "LR",
+      "within_week_auc": 0.5004916420845624,
+      "ci_lo": 0.4258815022814559,
+      "ci_hi": 0.5843988867593952,
+      "null_mean": 0.5033308751229106,
+      "null_sd": 0.047075279963202175,
+      "perm_p": 0.5249169435215947
+    },
+    {
+      "features": "R: delta (Exp-Base)",
+      "model": "HGB",
+      "within_week_auc": 0.448992133726647,
+      "ci_lo": 0.35454461910307783,
+      "ci_hi": 0.528199331626113,
+      "null_mean": 0.503604555883317,
+      "null_sd": 0.042884510050756657,
+      "perm_p": 0.8737541528239202
+    },
+    {
+      "features": "R: fractional response",
+      "model": "LR",
+      "within_week_auc": 0.4945919370698132,
+      "ci_lo": 0.4062378249133138,
+      "ci_hi": 0.5816491832424515,
+      "null_mean": 0.5041371681415929,
+      "null_sd": 0.047626159728064665,
+      "perm_p": 0.5813953488372093
+    },
+    {
+      "features": "R: fractional response",
+      "model": "HGB",
+      "within_week_auc": 0.44321533923303835,
+      "ci_lo": 0.34986587817058706,
+      "ci_hi": 0.5242574928173576,
+      "null_mean": 0.5022328744673877,
+      "null_sd": 0.043776172404080695,
+      "perm_p": 0.9136212624584718
+    },
+    {
+      "features": "BME280 (T, RH, P) only",
+      "model": "LR",
+      "within_week_auc": 0.5963618485742379,
+      "ci_lo": 0.5147081870709632,
+      "ci_hi": 0.6893180264711365,
+      "null_mean": 0.5026401179941004,
+      "null_sd": 0.04820049761618624,
+      "perm_p": 0.009966777408637873
+    },
+    {
+      "features": "BME280 (T, RH, P) only",
+      "model": "HGB",
+      "within_week_auc": 0.5543264503441495,
+      "ci_lo": 0.4702533198020196,
+      "ci_hi": 0.646670998429736,
+      "null_mean": 0.5018780727630285,
+      "null_sd": 0.04370101885195761,
+      "perm_p": 0.12624584717607973
+    },
+    {
+      "features": "aux gas modules only",
+      "model": "LR",
+      "within_week_auc": 0.5395771878072763,
+      "ci_lo": 0.45005647357879863,
+      "ci_hi": 0.64671591863611,
+      "null_mean": 0.5039462471320878,
+      "null_sd": 0.047106960157326884,
+      "perm_p": 0.24916943521594684
+    },
+    {
+      "features": "aux gas modules only",
+      "model": "HGB",
+      "within_week_auc": 0.4670599803343166,
+      "ci_lo": 0.35780433298360864,
+      "ci_hi": 0.5742977303070761,
+      "null_mean": 0.5011123402163226,
+      "null_sd": 0.044433994603655234,
+      "perm_p": 0.7840531561461794
+    },
+    {
+      "features": "age + sex only",
+      "model": "LR",
+      "within_week_auc": 0.8287856440511308,
+      "ci_lo": 0.7732560245164981,
+      "ci_hi": 0.8818968827984557,
+      "null_mean": 0.5005719436250411,
+      "null_sd": 0.042861983385561485,
+      "perm_p": 0.0033222591362126247
+    },
+    {
+      "features": "age + sex only",
+      "model": "HGB",
+      "within_week_auc": 0.8182153392330384,
+      "ci_lo": 0.7464352460363098,
+      "ci_hi": 0.8808431082603404,
+      "null_mean": 0.5007788430022945,
+      "null_sd": 0.04372262057512048,
+      "perm_p": 0.0033222591362126247
+    }
+  ]
+}

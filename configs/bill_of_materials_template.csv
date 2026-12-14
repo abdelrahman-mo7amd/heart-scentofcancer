@@ -1,0 +1,14 @@
+item,quantity,unit_price_usd,supplier,note
+MQ-2 module,1,,,fill with YOUR actual price
+MQ-3 module,1,,,
+MQ-5 module,1,,,
+MQ-7 module,1,,,
+MQ-8 module,1,,,
+MQ-9 module,1,,,
+MQ-135 module,1,,,
+BME280 breakout,1,,,
+ESP32 board,1,,,
+ADS1115 ADC breakout,2,,,
+Sample chamber / tubing / bag fittings,1,,,
+Power supply / regulator,1,,,
+Enclosure / wiring / misc,1,,,

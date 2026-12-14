@@ -1,0 +1,3 @@
+participant_code_pseudonymous,label,diagnosis,age,sex,bmi,smoking_status,fasting_hours,medication_flags,collection_notes
+P0001,0,healthy_control,45,F,24.1,never,8,none,
+P0002,1,histologically_confirmed_cancer,61,M,27.3,former,8,none,

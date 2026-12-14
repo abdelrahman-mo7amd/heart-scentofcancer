@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scent-of-cancer"
+version = "0.1.0"
+description = "Research framework for exhaled-breath VOC analysis: external-dataset audits and an MQ-array + BME280 pipeline"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "numpy>=1.26", "pandas>=2.1", "scipy>=1.11", "scikit-learn>=1.4", "joblib>=1.3", "pyyaml>=6.0",
+  "matplotlib>=3.8", "seaborn>=0.13", "optuna>=3.5", "shap>=0.45", "xgboost>=2.0", "lightgbm>=4.3",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "nbformat", "nbconvert", "ipykernel", "jupyter_client"]
+hardware = ["pyserial>=3.5"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "tests"]
+filterwarnings = ["ignore::UserWarning", "ignore::FutureWarning"]

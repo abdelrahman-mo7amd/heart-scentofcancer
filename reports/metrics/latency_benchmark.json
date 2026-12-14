@@ -1,0 +1,32 @@
+{
+  "timing_placeholder_on_synthetic": {
+    "n": 150,
+    "end_to_end": {
+      "median_ms": 35.26801799998225,
+      "p95_ms": 45.14049354998803,
+      "max_ms": 211.59660799997937
+    },
+    "stages": {
+      "qc_raw": {
+        "median_ms": 2.054374000010739,
+        "p95_ms": 2.732747299981497,
+        "max_ms": 3.155527999979313
+      },
+      "features": {
+        "median_ms": 7.985789499997509,
+        "p95_ms": 10.979322149987068,
+        "max_ms": 11.920714999973825
+      },
+      "model": {
+        "median_ms": 23.614235500048153,
+        "p95_ms": 29.822100899986026,
+        "max_ms": 198.8925590000008
+      }
+    }
+  },
+  "breast_real_model_predict_ms": {
+    "median": 14.536247500004151,
+    "p95": 16.360467199999107
+  },
+  "machine_note": "1 vCPU sandbox; re-measure on target hardware"
+}
