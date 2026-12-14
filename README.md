@@ -1,4 +1,4 @@
-# Scent of Cancer 🫁
+![Sticker](sticker.png)
 
 **Research framework for exhaled-breath VOC analysis with a low-cost electronic nose (MQ-2/3/5/7/8/9/135 + BME280).**
 Scientific audit of external datasets · hardware-specific MQ pipeline · leakage-aware validation · explainability · reproducible notebooks.
